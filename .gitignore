@@ -1,4 +1,6 @@
 configs.txt
+50
+configs_clean.txt
 xray-knife.exe
 _sorted_temp.txt
 *.db

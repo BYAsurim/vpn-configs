@@ -6,8 +6,8 @@ echo.
 echo ========================================
 echo   ВЫБЕРИТЕ РЕЖИМ РАБОТЫ
 echo ========================================
-echo   1 - Только WiFi   (best_100.txt)
-echo   2 - Только мобильный (best_100_mobile.txt)
+echo   1 - Только WiFi   (best_100.txt -> 50 лучших)
+echo   2 - Только мобильный (best_100_mobile.txt -> 50 лучших)
 echo   3 - Оба: WiFi -^> пауза -^> мобильный
 echo ========================================
 set /p MODE="Введите 1, 2 или 3: "
@@ -55,7 +55,6 @@ REM ================== Подпрограмма: сбор конфигов =====
 :fetch
 echo [%date% %time%] Добавляю подписки в базу...
 xray-knife subs add --url "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS%%2BAll_RUS.txt"
-xray-knife subs add --url "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/2e16195aecb1fe6c11a4e58d2039d14cf42c2cf7/BLACK_VLESS_RUS.txt"
 xray-knife subs add --url "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt"
 xray-knife subs add --url "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt"
 xray-knife subs add --url "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"
@@ -67,9 +66,7 @@ xray-knife subs add --url "https://raw.githubusercontent.com/igareck/vpn-configs
 xray-knife subs add --url "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt"
 xray-knife subs add --url "https://raw.githubusercontent.com/patterniha/Free-Configs/main/configs.txt"
 xray-knife subs add --url "https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/xray/mix"
-xray-knife subs add --url "https://raw.githubusercontent.com/patterniha/Free-Configs/main/configs.txt"
 xray-knife subs add --url "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub1.txt"
-
 
 echo [%date% %time%] Скачиваю все конфиги...
 xray-knife subs fetch --all
@@ -81,21 +78,21 @@ set "MODE_ARG=%~1"
 
 echo.
 echo [%date% %time%] Тестирую конфиги (режим: %MODE_ARG%)...
-xray-knife http -f configs.txt -t 50 --sort -o _sorted_temp.txt --prescan
+xray-knife http -f configs.txt -t 50 --sort -o _sorted_temp.txt --prescan -d 1000 --retries 2
 
 if not exist _sorted_temp.txt (
     echo ОШИБКА: _sorted_temp.txt не создан. Тестирование не удалось.
     exit /b 1
 )
 
-echo [%date% %time%] Оставляю только 100 лучших...
+echo [%date% %time%] Оставляю только 50 лучших...
 
 if "%MODE_ARG%"=="wifi" (
-    powershell -Command "Get-Content '_sorted_temp.txt' | Where-Object { $_.Trim() -ne '' } | Select-Object -First 100 | Set-Content 'best_100.txt'"
-    echo [%date% %time%] Сохранено в best_100.txt
+    powershell -Command "Get-Content '_sorted_temp.txt' | Where-Object { $_.Trim() -ne '' } | Select-Object -First 50 | Set-Content 'best_100.txt'"
+    echo [%date% %time%] Сохранено в best_100.txt (50 конфигов)
 ) else (
-    powershell -Command "Get-Content '_sorted_temp.txt' | Where-Object { $_.Trim() -ne '' } | Select-Object -First 100 | Set-Content 'best_100_mobile.txt'"
-    echo [%date% %time%] Сохранено в best_100_mobile.txt
+    powershell -Command "Get-Content '_sorted_temp.txt' | Where-Object { $_.Trim() -ne '' } | Select-Object -First 50 | Set-Content 'best_100_mobile.txt'"
+    echo [%date% %time%] Сохранено в best_100_mobile.txt (50 конфигов)
 )
 
 del _sorted_temp.txt
