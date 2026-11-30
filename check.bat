@@ -78,7 +78,7 @@ set "MODE_ARG=%~1"
 
 echo.
 echo [%date% %time%] Тестирую конфиги (режим: %MODE_ARG%)...
-xray-knife http -f configs.txt -t 50 --sort -o _sorted_temp.txt --prescan --retries 2
+xray-knife http -f configs.txt -t 50 --sort -o _sorted_temp.txt --prescan --check-preset global --url-success-threshold 0.75
 
 if not exist _sorted_temp.txt (
     echo ОШИБКА: _sorted_temp.txt не создан. Тестирование не удалось.
