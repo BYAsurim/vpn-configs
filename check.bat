@@ -67,6 +67,11 @@ xray-knife subs add --url "https://raw.githubusercontent.com/igareck/vpn-configs
 xray-knife subs add --url "https://raw.githubusercontent.com/patterniha/Free-Configs/main/configs.txt"
 xray-knife subs add --url "https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/xray/mix"
 xray-knife subs add --url "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub1.txt"
+xray-knife subs add --url "https://github.com/FLAT447/v2ray-lists/raw/refs/heads/main/BLACK_FULL.txt"
+xray-knife subs add --url "https://github.com/FLAT447/v2ray-lists/raw/refs/heads/main/BLACK_LTE.txt"
+xray-knife subs add --url "https://github.com/FLAT447/v2ray-lists/raw/refs/heads/main/WHITE_FULL.txt"
+xray-knife subs add --url "https://github.com/FLAT447/v2ray-lists/raw/refs/heads/main/WHITE_LITE.txt"
+
 
 echo [%date% %time%] Скачиваю все конфиги...
 xray-knife subs fetch --all
