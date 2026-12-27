@@ -1,2 +1,2 @@
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.9.154:5555#🇯🇵[openproxylist.com] ss-JP
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.211.130.59:5555#🇯🇵[openproxylist.com] ss-JP
+vless://54a84681-99f5-4cff-b42a-832746b0877d@www.price.com.hk:443?encryption=none&security=tls&sni=xx.jimobenpao.com&fp=chrome&alpn=http%2F1.1&type=ws&host=xx.jimobenpao.com&path=%2F&insecure=0#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%87%BA%F0%9F%87%B8%20%7C%20%5BBL%5D
+hysteria2://oGV1YVfn2ukvQw9C@82.24.154.22:26516/?insecure=1&hop_interval=10&sni=f3b21at.de23.hopnode.icu#%F0%9F%87%AE%F0%9F%87%B1%20Israel%2C%20Tel%20Aviv%20%7C%20%5BBL%5D
